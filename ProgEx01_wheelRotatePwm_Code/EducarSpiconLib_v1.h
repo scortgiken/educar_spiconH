@@ -5,7 +5,8 @@ EducarSpiconLib.h
 - alpha.1.1: motorOutput()修正(duty=0の場合を追加) 20240613
 - v1: Arduino IDE 2.x / ESP32 Arduino(Espressif) 3.x系へ対応(LEDC API移行) 20261110
 - v1: サーボ出力関数 wrist_servoOutput(), gripper_servoOutput() を追加 20261110
-      
+- v1: ライントレースセンサ関数 sen_readLineSen(), sen_detectLine() を追加 20261127
+
 */
 
 #ifndef EducarSpiconLib_h 
@@ -40,7 +41,7 @@ EducarSpiconLib.h
 
 //サーボ制御用の定義(GPIOとパルス幅は実機に合わせて確認する)
 //--手首サーボ
-#define WRIST_SERVO_PIN              32      //手首サーボ用PWM出力用IO pin番号
+#define WRIST_SERVO_PIN              16      //手首サーボ用PWM出力用IO pin番号(PSRAM搭載モデルでは使用可否を確認)
 #define WRIST_SERVO_CHANNEL           2      //手首サーボ用LEDCチャンネル2
 #define WRIST_SERVO_FREQ             50      //pwm 周波数50Hz(1周期20000us)
 #define WRIST_SERVO_TIMER_BIT        16      //LEDC PWMタイマー 16bit
@@ -52,7 +53,7 @@ EducarSpiconLib.h
 #define WRIST_SERVO_NEUTRAL_US     1500      //中立パルス幅(us)
 #define WRIST_SERVO_MAX_US         2000      //最大パルス幅(us)
 //--グリッパーサーボ
-#define GRIPPER_SERVO_PIN            33      //グリッパーサーボ用PWM出力用IO pin番号
+#define GRIPPER_SERVO_PIN            17      //グリッパーサーボ用PWM出力用IO pin番号(PSRAM搭載モデルでは使用可否を確認)
 #define GRIPPER_SERVO_CHANNEL         3      //グリッパーサーボ用LEDCチャンネル3
 #define GRIPPER_SERVO_FREQ           50      //pwm 周波数50Hz(1周期20000us)
 #define GRIPPER_SERVO_TIMER_BIT      16      //LEDC PWMタイマー 16bit
@@ -85,6 +86,13 @@ EducarSpiconLib.h
 #define MPU6050_WHO_AM_I     0x75
 #define MPU6050_PWR_MGMT_1   0x6b
 
+//ライントレースセンサ用の定義(ADC1のピンのみ使用 → Wi-Fi使用中も読み取り可能)
+#define LINESEN_1_PIN       36     //sens_1 アナログ入力用IO pin番号(VP)
+#define LINESEN_2_PIN       39     //sens_2 アナログ入力用IO pin番号(VN)
+#define LINESEN_3_PIN       34     //sens_3 アナログ入力用IO pin番号
+#define LINESEN_4_PIN       35     //sens_4 アナログ入力用IO pin番号
+#define LINESEN_LINE_HIGH    1     //1:ライン上でアナログ値が大きくなる 0:ライン上で小さくなる
+
 
 //---- Wheel Struct
 typedef struct __wheel_type{  
@@ -107,6 +115,7 @@ typedef struct __diffwheelrobot_type{
   float vy;                 //ロボットy方向速度(m/s)
   float phi;                //ロボット旋回角度(rad)
   float dphi;               //ロボット旋回角速度(rad/s)
+
   float vf_d;               //ロボット目標前方移動速度(m/s)
   float dphi_d;             //ロボット目標旋回速度(rad/s)                                             
 }DiffWheelRobot;               
@@ -129,6 +138,13 @@ typedef struct __IMU_type{
   float gyro_angle_x = 0, gyro_angle_y = 0, gyro_angle_z = 0;
   double acc_angle_x, acc_angle_y;
 }IMU;
+
+//---- LineSen Struct (ライントレースセンサ用)
+typedef struct __lineSen_type{
+  int val1,val2,val3,val4;      //アナログ値(0～4095)  val1=sens_1 ... val4=sens_4
+  int thres1,thres2,thres3,thres4;       //閾値
+  int detect1,detect2,detect3,detect4;   //ライン検出結果(1:検出, 0:非検出)
+}LineSen;
 
 
 
@@ -220,5 +236,8 @@ void sen_cal_angle();
 float sen_get_angle_pitch();
 float sen_get_angle_roll();
 float sen_get_angle_yaw();
+//ライントレースセンサ用
+int sen_readLineSen(int senNum);              //センサ(1～4)のアナログ値をリード
+int sen_detectLine(int senNum, int th);       //センサ(1～4)の閾値を設定し、ライン検出結果(1/0)を返す
 
 #endif

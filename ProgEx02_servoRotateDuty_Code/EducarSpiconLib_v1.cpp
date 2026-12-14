@@ -5,6 +5,7 @@ EducarSpiconLib.cpp
 - v1: Arduino IDE 2.x / ESP32 Arduino(Espressif) 3.x系へ対応 20261110
       ledcSetup()/ledcAttachPin() -> ledcAttachChannel(), ledcWrite() -> ledcWriteChannel()
 - v1: サーボ出力関数 wrist_servoOutput(), gripper_servoOutput() を追加 20261110
+- v1: ライントレースセンサ関数 sen_readLineSen(), sen_detectLine() を追加 20261127
 */
 
 #include <RotaryEncoder.h>  //エンコーダを使うためのライブラリのインクルード
@@ -20,6 +21,7 @@ DiffWheelRobot dwr;            //差動車輪ロボット構造体
 IMU imu;                       //IMUセンサ構造体(230712_OG)
 extern Arm my_wrist;           //手首サーボ構造体(スケッチ(.ino)側で宣言)
 extern Arm my_gripper;         //グリッパーサーボ構造体(スケッチ(.ino)側で宣言)
+LineSen lsen;                  //ライントレースセンサ構造体
 
 //----------robotのGIO等の設定
 void robotSetup(){
@@ -667,3 +669,48 @@ float sen_get_angle_roll(){return imu.angle_roll;}
 
 //＊＊＊Yaw角を取得＊＊＊
 float sen_get_angle_yaw(){return imu.angle_yaw;}
+
+/*--------------------------------------------
+ * int sen_readLineSen(int senNum)
+ * 引数：senNum(センサ番号 1～4)
+ * 返り値：アナログ値(0～4095)、番号が範囲外の場合は -1
+ * ライントレースセンサのアナログ値をリードする関数
+ ----------------------------------------------*/
+int sen_readLineSen(int senNum){
+  switch(senNum){
+    case 1: lsen.val1 = analogRead(LINESEN_1_PIN); return lsen.val1;
+    case 2: lsen.val2 = analogRead(LINESEN_2_PIN); return lsen.val2;
+    case 3: lsen.val3 = analogRead(LINESEN_3_PIN); return lsen.val3;
+    case 4: lsen.val4 = analogRead(LINESEN_4_PIN); return lsen.val4;
+    default: return -1;                       //番号が範囲外
+  }
+}
+
+/*--------------------------------------------
+ * int sen_detectLine(int senNum, int th)
+ * 引数：senNum(センサ番号 1～4), th(閾値 0～4095)
+ * 返り値：ライン検出結果(1:検出, 0:非検出)、番号が範囲外の場合は -1
+ * 閾値を設定して、ライントレースセンサのライン検出結果を返す関数
+ ----------------------------------------------*/
+int sen_detectLine(int senNum, int th){
+  int val = sen_readLineSen(senNum);          //最新のアナログ値をリード
+  if(val < 0) return -1;                      //番号が範囲外
+
+  int det;
+  if(LINESEN_LINE_HIGH == 1){                 //ライン上で値が大きくなるセンサ
+    if(val >= th) det = 1;
+    else det = 0;
+  }
+  else{                                       //ライン上で値が小さくなるセンサ
+    if(val <= th) det = 1;
+    else det = 0;
+  }
+
+  switch(senNum){                             //閾値と検出結果を構造体に保存
+    case 1: lsen.thres1 = th; lsen.detect1 = det; break;
+    case 2: lsen.thres2 = th; lsen.detect2 = det; break;
+    case 3: lsen.thres3 = th; lsen.detect3 = det; break;
+    case 4: lsen.thres4 = th; lsen.detect4 = det; break;
+  }
+  return det;
+}
