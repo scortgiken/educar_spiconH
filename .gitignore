@@ -1,0 +1,10 @@
+# 元の文書(GitHubには載せない)
+Document_origin/
+
+# 実際のWi-Fi認証情報(wifi_config.example.h をコピーして作成する)
+Prog_spiconhRos2Basic/wifi_config.h
+
+# Googleドライブ・OSが作るファイル
+desktop.ini
+.DS_Store
+Thumbs.db
