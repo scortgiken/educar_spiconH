@@ -51,4 +51,37 @@ ESP32を使った差動二輪ロボット（Educar）の制御演習用Arduino�
 - `Document_origin/`: 元の文書。`requirement.md`（3.x移行の要件。**LEDC API以外の制御処理、ピン、チャンネル、`.ino`の動作は変えない**方針）、`changeLog/change.md`、`Iinstallation/installationSetupManual.md`（図付きの環境構築手順）。
 - `Document/Installation/`: 環境構築手順のdocxとpdf。
 - `Document_origin/servoOutput_spec.md`: サーボの仕様、配線と電源の注意点。
-- `Document_origin/`はGitHubには載せない（`.gitignore`で除外）。`Prog_spiconhRos2Basic/wifi_config.h`も実際の認証情報を含むため除外している。
+- `Document_origin/`はGitHubには載せない（`.gitignore`で除外）。`ROS2/01_spiconhRos2Basic/Prog_spiconhRos2Basic/wifi_config.h`も実際の認証情報を含むため除外している（パターンは`**/Prog_spiconhRos2Basic/wifi_config.h`）。
+
+## GitHubへのプッシュ
+
+リモートは2つある。
+
+| リモート | リポジトリ | ブランチ | 役割 |
+|---|---|---|---|
+| `origin` | jeonghsrl/EducarSpiconLib | `main` | 開発用。変更はまずここにコミットする |
+| `scort` | scortgiken/educar_spiconH | `EcucarSpiconLib_v1`（既定。つづりはこのまま） | 配布用。`origin/main`の内容を反映する。直接作業はしない |
+
+- プッシュはユーザーの指示があったときだけ行う。順番は`origin`、`scort`の順。
+- 強制プッシュはしない。`scort`の`EducarSpiconLib_alpha.1`ブランチ（旧版）は触らない。
+- `Document_origin/`と`**/Prog_spiconhRos2Basic/wifi_config.h`は公開しない（`.gitignore`で除外）。プッシュ前に`git ls-files | grep wifi_config.h$`の結果が空であることを確かめる。
+- コミットメッセージは日本語で書き、最後に`Co-Authored-By`の行を付ける。
+
+### originへのプッシュ
+
+```powershell
+git push origin main
+```
+
+### scortへのプッシュ
+
+2つのリポジトリの履歴は、2026-12-16のマージ（`580b238`）でつながっている。作業ブランチは毎回作り、終わったら消す。
+
+```powershell
+git fetch scort
+git switch -c scort-merge scort/EcucarSpiconLib_v1
+git merge main                     # 競合したら基本はmain側を採用する。scort側にだけあるファイル(LICENSEなど)は残す
+git push scort scort-merge:EcucarSpiconLib_v1
+git switch main
+git branch -D scort-merge
+```
