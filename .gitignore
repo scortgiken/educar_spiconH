@@ -8,3 +8,6 @@ Document_origin/
 desktop.ini
 .DS_Store
 Thumbs.db
+
+# Claude Code用の指示ファイル(GitHubには載せない)
+CLAUDE.md
