@@ -7,6 +7,7 @@ ESP32を使った差動二輪ロボットの制御演習用プログラム集で
 - Arduino IDE 2.x
 - ESP32 Arduino（Espressif Systems）3.x系
 - RotaryEncoderライブラリ
+- `ROS2/`のプログラムには、micro_ros_arduinoライブラリも必要です。
 
 セットアップ手順は`Document/Installation/`の環境構築手順（PDF・Word版）を参照してください。各プログラムは、それぞれのスケッチフォルダー内にある`.ino`ファイルをArduino IDEで開いて使用します。
 
@@ -22,6 +23,7 @@ ESP32を使った差動二輪ロボットの制御演習用プログラム集で
 | `Prog05_contVfOmegaSerial_PI/` | シリアル入力による前進・旋回速度PI制御 |
 | `Prog06_contVfOmegaWifi_PI/` | WebUIから操作する前進・旋回速度PI制御 |
 | `ProgCheck_contHeadingSteeringVel/` | 前進・旋回速度と距離・角度の計測確認 |
+| `ROS2/01_spiconhRos2Basic/` | micro-ROS（ROS 2）から操作する例（複数台のWi-Fi接続に対応） |
 | `Document/Installation/` | Arduino IDE、ESP32環境、ライブラリの設定手順（PDF・Word版） |
 
 各プログラムフォルダーには、使用する`EducarSpiconLib_v1.h`と`EducarSpiconLib_v1.cpp`のコピーが含まれます。ライブラリを修正するときは、まず`EducarSpiconLib_v1/`のマスターを修正し、各フォルダーへコピーしてください。`Prog06_contVfOmegaWifi_PI/`には、Wi-FiとWebUIを扱う`EducarUiWifi1.0.cpp`もあります。フォルダーごとにスケッチとして開き、別のプログラムの`.ino`やライブラリ実装と混在させないでください（Arduinoはフォルダー内の`.cpp`をすべてコンパイルするため、関数の二重定義でエラーになります）。
@@ -66,8 +68,12 @@ Wi-Fi経由のWebUIからロボットを操作し、前進・旋回速度を左�
 
 一定距離の前進と旋回を行い、前進速度・距離および旋回速度・角度の計測値をシリアルモニターに表示する確認用プログラムです。
 
+### `ROS2/01_spiconhRos2Basic/`
+
+micro-ROSを使い、PCのROS 2からロボットを操作する例です。スケッチは`Prog_spiconhRos2Basic/`フォルダーにあり、使い方は[README.md](ROS2/01_spiconhRos2Basic/README.md)にまとめてあります。接続方法（Wi-Fi／USBシリアル）は`ros2robocar.h`の`USE_WIFI_TRANSPORT`で選びます。Wi-Fiで使う場合は、`wifi_config.example.h`をコピーして`wifi_config.h`を作り、SSID、パスワード、micro-ROS AgentのIPアドレスを設定してください（`wifi_config.h`はリポジトリに含めません）。複数台の識別と使い方は[MULTI_ROBOT_WIFI.md](ROS2/01_spiconhRos2Basic/Prog_spiconhRos2Basic/MULTI_ROBOT_WIFI.md)を参照してください。
+
 ## 使用上の注意
 
 - 各プログラムはロボット実機のピン配置やモーター・サーボに合わせて設定を確認してから使用してください。
 - サーボのPWM出力ピンはGPIO16（手首）とGPIO17（グリッパー）です。WROVER系などPSRAM搭載モデルでは、GPIO16・17がPSRAMに使われることがあるため、実機のモジュール型番とピン配置図で使用可能か確認してください。サーボには電流容量に余裕のある電源を使い、外部電源を使う場合はESP32と電源のGNDを共通にしてください。
-- Wi-Fiの設定はソース内（`EducarUiWifi1.0.cpp`）で管理されています。共有・公開する場合は、個人や組織の認証情報を含めないようにしてください。
+- Wi-Fiの設定はソース内（`EducarUiWifi1.0.cpp`、`wifi_config.h`）で管理されています。共有・公開する場合は、個人や組織の認証情報を含めないようにしてください。

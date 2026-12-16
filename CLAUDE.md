@@ -51,4 +51,4 @@ ESP32を使った差動二輪ロボット（Educar）の制御演習用Arduino�
 - `Document_origin/`: 元の文書。`requirement.md`（3.x移行の要件。**LEDC API以外の制御処理、ピン、チャンネル、`.ino`の動作は変えない**方針）、`changeLog/change.md`、`Iinstallation/installationSetupManual.md`（図付きの環境構築手順）。
 - `Document/Installation/`: 環境構築手順のdocxとpdf。
 - `Document_origin/servoOutput_spec.md`: サーボの仕様、配線と電源の注意点。
-- `Document_origin/`はGitHubには載せない（`.gitignore`で除外）。`Prog_spiconhRos2Basic/`も除外している。
+- `Document_origin/`はGitHubには載せない（`.gitignore`で除外）。`Prog_spiconhRos2Basic/wifi_config.h`も実際の認証情報を含むため除外している。
