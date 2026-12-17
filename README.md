@@ -7,7 +7,7 @@ ESP32を使った差動二輪ロボットの制御演習用プログラム集で
 - Arduino IDE 2.x
 - ESP32 Arduino（Espressif Systems）3.x系
 - RotaryEncoderライブラリ
-- `ROS2/`のプログラムには、micro_ros_arduinoライブラリも必要です。
+- `SampleCode_ROS2/`のプログラムには、micro_ros_arduinoライブラリも必要です。
 
 セットアップ手順は`Document/Installation/`の環境構築手順（PDF・Word版）を参照してください。各プログラムは、それぞれのスケッチフォルダー内にある`.ino`ファイルをArduino IDEで開いて使用します。
 
@@ -16,17 +16,18 @@ ESP32を使った差動二輪ロボットの制御演習用プログラム集で
 | フォルダー／ファイル | 内容 |
 |---|---|
 | `EducarSpiconLib_v1/` | ライブラリ（`EducarSpiconLib_v1.h`／`.cpp`）の最新版（マスター） |
-| `ProgEx01_wheelRotatePwm_Code/` | 左右車輪へPWM指令を出す基本例 |
-| `ProgEx02_servoRotateDuty_Code/` | 手首・グリッパーの2個のサーボを動かす動作確認例 |
-| `ProgEx03_lineSenDetect_Code/` | ライントレースセンサの値と検出結果を表示する例 |
-| `Prog02_wheelServoRotateDuty_Code/` | 車輪と2個のサーボを同時に動かす例 |
-| `Prog05_contVfOmegaSerial_PI/` | シリアル入力による前進・旋回速度PI制御 |
-| `Prog06_contVfOmegaWifi_PI/` | WebUIから操作する前進・旋回速度PI制御 |
-| `ProgCheck_contHeadingSteeringVel/` | 前進・旋回速度と距離・角度の計測確認 |
-| `ROS2/01_spiconhRos2Basic/` | micro-ROS（ROS 2）から操作する例（複数台のWi-Fi接続に対応） |
+| `SampleCode_C/` | Arduinoスケッチ集（以下の各フォルダー） |
+| `SampleCode_C/ProgEx01_wheelRotatePwm_Code/` | 左右車輪へPWM指令を出す基本例 |
+| `SampleCode_C/ProgEx02_servoRotateDuty_Code/` | 手首・グリッパーの2個のサーボを動かす動作確認例 |
+| `SampleCode_C/ProgEx03_lineSenDetect_Code/` | ライントレースセンサの値と検出結果を表示する例 |
+| `SampleCode_C/Prog05_contVfOmegaSerial_PI/` | シリアル入力による前進・旋回速度PI制御 |
+| `SampleCode_C/Prog06_contVfOmegaWifi_PI/` | WebUIから操作する前進・旋回速度PI制御 |
+| `SampleCode_C/ProgCheck_contHeadingSteeringVel/` | 前進・旋回速度と距離・角度の計測確認 |
+| `SampleCode_ROS2/` | micro-ROS（ROS 2）のスケッチ集 |
+| `SampleCode_ROS2/01_spiconhRos2Basic/` | micro-ROS（ROS 2）から操作する例（複数台のWi-Fi接続に対応） |
 | `Document/Installation/` | Arduino IDE、ESP32環境、ライブラリの設定手順（PDF・Word版） |
 
-各プログラムフォルダーには、使用する`EducarSpiconLib_v1.h`と`EducarSpiconLib_v1.cpp`のコピーが含まれます。ライブラリを修正するときは、まず`EducarSpiconLib_v1/`のマスターを修正し、各フォルダーへコピーしてください。`Prog06_contVfOmegaWifi_PI/`には、Wi-FiとWebUIを扱う`EducarUiWifi1.0.cpp`もあります。フォルダーごとにスケッチとして開き、別のプログラムの`.ino`やライブラリ実装と混在させないでください（Arduinoはフォルダー内の`.cpp`をすべてコンパイルするため、関数の二重定義でエラーになります）。
+各プログラムフォルダーには、使用する`EducarSpiconLib_v1.h`と`EducarSpiconLib_v1.cpp`のコピーが含まれます。ライブラリを修正するときは、まず`EducarSpiconLib_v1/`のマスターを修正し、各フォルダーへコピーしてください。`SampleCode_C/Prog06_contVfOmegaWifi_PI/`には、Wi-FiとWebUIを扱う`EducarUiWifi1.0.cpp`もあります。フォルダーごとにスケッチとして開き、別のプログラムの`.ino`やライブラリ実装と混在させないでください（Arduinoはフォルダー内の`.cpp`をすべてコンパイルするため、関数の二重定義でエラーになります）。
 
 ## 前バージョンからの主な変更点
 
@@ -40,40 +41,36 @@ ESP32を使った差動二輪ロボットの制御演習用プログラム集で
 
 ## 各プログラム
 
-### `ProgEx01_wheelRotatePwm_Code/`
+### `SampleCode_C/ProgEx01_wheelRotatePwm_Code/`
 
 左右の車輪へ正転・停止・逆転のPWM指令を順番に出す基本演習です。車輪モーター出力の確認に使います。
 
-### `ProgEx02_servoRotateDuty_Code/`
+### `SampleCode_C/ProgEx02_servoRotateDuty_Code/`
 
-手首とグリッパーのサーボの動作確認用の演習です。車輪は動かしません。手首 → グリッパーの順に、中立 → 最小側 → 中立 → 最大側と1個ずつ動かし、dutyとパルス幅をシリアルモニターに表示します。
+手首とグリッパーのサーボの動作確認用の演習です。車輪は動かしません。2個のサーボを同時に、最小側 → 中立 → 最大側 → 中立の順に動かし、dutyとパルス幅をシリアルモニターに表示します。
 
-### `ProgEx03_lineSenDetect_Code/`
+### `SampleCode_C/ProgEx03_lineSenDetect_Code/`
 
 ライントレースセンサ（sens_1～sens_4）のアナログ値と、閾値によるライン検出結果（1:検出、0:非検出）をシリアルモニターに表示する演習です。車輪は動かしません。閾値はスケッチ内の`lineTh`で設定します。
 
-### `Prog02_wheelServoRotateDuty_Code/`
-
-左右の車輪に加えて、手首とグリッパーのサーボを動かす演習です。車輪の正転・逆転にあわせて、サーボ指令を最小側、中立、最大側に切り替えます。
-
-### `Prog05_contVfOmegaSerial_PI/`
+### `SampleCode_C/Prog05_contVfOmegaSerial_PI/`
 
 シリアルモニターから前進速度`vf_d`と旋回速度`dphi_d`を入力し、左右車輪の速度PI制御で走行させる演習です。入力形式は`01 vf_d dphi_d`です。
 
-### `Prog06_contVfOmegaWifi_PI/`
+### `SampleCode_C/Prog06_contVfOmegaWifi_PI/`
 
 Wi-Fi経由のWebUIからロボットを操作し、前進・旋回速度を左右車輪の速度PI制御で実現する演習です。使用前に`EducarUiWifi1.0.cpp`のWi-Fi設定（SSID、パスワード）を変更してください。
 
-### `ProgCheck_contHeadingSteeringVel/`
+### `SampleCode_C/ProgCheck_contHeadingSteeringVel/`
 
 一定距離の前進と旋回を行い、前進速度・距離および旋回速度・角度の計測値をシリアルモニターに表示する確認用プログラムです。
 
-### `ROS2/01_spiconhRos2Basic/`
+### `SampleCode_ROS2/01_spiconhRos2Basic/`
 
-micro-ROSを使い、PCのROS 2からロボットを操作する例です。スケッチは`Prog_spiconhRos2Basic/`フォルダーにあり、使い方は[README.md](ROS2/01_spiconhRos2Basic/README.md)にまとめてあります。接続方法（Wi-Fi／USBシリアル）は`ros2robocar.h`の`USE_WIFI_TRANSPORT`で選びます。Wi-Fiで使う場合は、`wifi_config.example.h`をコピーして`wifi_config.h`を作り、SSID、パスワード、micro-ROS AgentのIPアドレスを設定してください（`wifi_config.h`はリポジトリに含めません）。複数台の識別と使い方は[MULTI_ROBOT_WIFI.md](ROS2/01_spiconhRos2Basic/Prog_spiconhRos2Basic/MULTI_ROBOT_WIFI.md)を参照してください。
+micro-ROSを使い、PCのROS 2からロボットを操作する例です。スケッチは`Prog_spiconhRos2Basic/`フォルダーにあり、使い方は[README.md](SampleCode_ROS2/01_spiconhRos2Basic/README.md)にまとめてあります。接続方法（Wi-Fi／USBシリアル）は`ros2robocar.h`の`USE_WIFI_TRANSPORT`で選びます。Wi-Fiで使う場合は、`wifi_config.example.h`をコピーして`wifi_config.h`を作り、SSID、パスワード、micro-ROS AgentのIPアドレスを設定してください（`wifi_config.h`はリポジトリに含めません）。複数台の識別と使い方は[MULTI_ROBOT_WIFI.md](SampleCode_ROS2/01_spiconhRos2Basic/Prog_spiconhRos2Basic/MULTI_ROBOT_WIFI.md)を参照してください。
 
 ## 使用上の注意
 
 - 各プログラムはロボット実機のピン配置やモーター・サーボに合わせて設定を確認してから使用してください。
-- サーボのPWM出力ピンはGPIO16（手首）とGPIO17（グリッパー）です。WROVER系などPSRAM搭載モデルでは、GPIO16・17がPSRAMに使われることがあるため、実機のモジュール型番とピン配置図で使用可能か確認してください。サーボには電流容量に余裕のある電源を使い、外部電源を使う場合はESP32と電源のGNDを共通にしてください。
+- サーボのPWM出力ピンはGPIO4（手首）とGPIO2（グリッパー）です。GPIO2は起動モードを決めるストラッピングピンで、基板によってはオンボードLEDにもつながっています。書き込みや起動がうまくいかない場合は、サーボの信号線を外して確認してください。サーボには電流容量に余裕のある電源を使い、外部電源を使う場合はESP32と電源のGNDを共通にしてください。
 - Wi-Fiの設定はソース内（`EducarUiWifi1.0.cpp`、`wifi_config.h`）で管理されています。共有・公開する場合は、個人や組織の認証情報を含めないようにしてください。
