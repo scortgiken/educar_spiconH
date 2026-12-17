@@ -11,3 +11,6 @@ Thumbs.db
 
 # Claude Code用の指示ファイル(GitHubには載せない)
 CLAUDE.md
+
+# Claude Code用のSkill(GitHubには載せない)
+.claude/
