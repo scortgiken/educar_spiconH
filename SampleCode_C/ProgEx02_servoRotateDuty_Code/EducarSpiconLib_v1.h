@@ -41,7 +41,7 @@ EducarSpiconLib.h
 
 //サーボ制御用の定義(GPIOとパルス幅は実機に合わせて確認する)
 //--手首サーボ
-#define WRIST_SERVO_PIN              16      //手首サーボ用PWM出力用IO pin番号(PSRAM搭載モデルでは使用可否を確認)
+#define WRIST_SERVO_PIN               4      //手首サーボ用PWM出力用IO pin番号(GPIO4)
 #define WRIST_SERVO_CHANNEL           2      //手首サーボ用LEDCチャンネル2
 #define WRIST_SERVO_FREQ             50      //pwm 周波数50Hz(1周期20000us)
 #define WRIST_SERVO_TIMER_BIT        16      //LEDC PWMタイマー 16bit
@@ -53,7 +53,7 @@ EducarSpiconLib.h
 #define WRIST_SERVO_NEUTRAL_US     1500      //中立パルス幅(us)
 #define WRIST_SERVO_MAX_US         2000      //最大パルス幅(us)
 //--グリッパーサーボ
-#define GRIPPER_SERVO_PIN            17      //グリッパーサーボ用PWM出力用IO pin番号(PSRAM搭載モデルでは使用可否を確認)
+#define GRIPPER_SERVO_PIN             2      //グリッパーサーボ用PWM出力用IO pin番号(GPIO2: 起動時ストラッピングピン、基板LEDと共用の場合あり)
 #define GRIPPER_SERVO_CHANNEL         3      //グリッパーサーボ用LEDCチャンネル3
 #define GRIPPER_SERVO_FREQ           50      //pwm 周波数50Hz(1周期20000us)
 #define GRIPPER_SERVO_TIMER_BIT      16      //LEDC PWMタイマー 16bit

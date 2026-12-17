@@ -27,7 +27,7 @@ PCから `cmd_vel` で速度指令を送ってロボットを動かし、ロボ�
 ## ファイル構成
 
 ```
-ROS2/01_spiconhRos2Basic/
+SampleCode_ROS2/01_spiconhRos2Basic/
 ├── README.md                        このファイル
 ├── CHANGE.md                        重要な変更履歴
 └── Prog_spiconhRos2Basic/           Arduinoスケッチ
@@ -59,7 +59,7 @@ ROS2/01_spiconhRos2Basic/
 
 ### 1. ロボット側の準備
 
-1. リポジトリをダウンロードします。このプログラムは `ROS2/01_spiconhRos2Basic/` にあります。
+1. リポジトリをダウンロードします。このプログラムは `SampleCode_ROS2/01_spiconhRos2Basic/` にあります。
    ```bash
    git clone https://github.com/jeonghsrl/EducarSpiconLib.git
    ```
